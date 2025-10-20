@@ -257,7 +257,7 @@ async def signup(req: SignupRequest):
     
     return TokenResponse(
         access_token=token,
-        user=user_doc
+        user=user.model_dump()
     )
 
 @api_router.post("/auth/login", response_model=TokenResponse)
