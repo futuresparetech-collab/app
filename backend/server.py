@@ -394,7 +394,11 @@ async def create_order(req: CreateOrderRequest, current_user: dict = Depends(get
     order_doc['updated_at'] = order_doc['updated_at'].isoformat()
     await db.orders.insert_one(order_doc)
     
-    return order.model_dump()
+    # Return clean order data without MongoDB ObjectId
+    return_data = order.model_dump()
+    return_data['created_at'] = return_data['created_at'].isoformat()
+    return_data['updated_at'] = return_data['updated_at'].isoformat()
+    return return_data
 
 @api_router.get("/orders/{order_id}")
 async def get_order(order_id: str, current_user: dict = Depends(get_current_user)):
